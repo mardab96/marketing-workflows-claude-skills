@@ -1,5 +1,7 @@
 # 15 Claude Skills for Marketing Workflows
 
+Full guide: [15 Claude Skills for Marketing Workflows](https://adlume.co/blog/claude-skills-marketing-workflows/) on the AdLume blog.
+
 Free. Open source. MIT licensed.
 
 Fifteen Claude Skills for the marketing work that stalls just short of done: the
