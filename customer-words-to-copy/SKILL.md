@@ -18,7 +18,7 @@ This is about language only. It does not decide which assets to produce and it s
 ## Required input
 
 - The copy being rewritten, pasted in full. A landing page, a homepage section, an email, an ad set.
-- Raw customer language. Any mix of: call or demo transcripts, review site text, support tickets, survey free-text answers, sales call notes, churn interviews, community posts.
+- Raw customer language. Any mix of: call or demo transcripts, review site text, support tickets, survey free-text answers, sales-call notes containing verbatim customer wording, churn interviews, community posts.
 
 The source material has to be verbatim. Summarised notes have already been translated into company vocabulary, which is the exact problem this solves.
 
@@ -105,7 +105,7 @@ Two claims cannot be rewritten. The integration list, which is factual, and a co
 
 - Do not fabricate a customer quote or a source list. Every row in the translation list traces to a real line in the pasted source, findable by searching it.
 - Do not present a paraphrase as a verbatim quote, and do not tidy a quote's wording, punctuation or grammar, because that breaks the search that verifies it.
-- Do not report how many times a phrase appeared as though it were counted data. It is your own reading of the corpus, and if a count is stated at all it is labelled as that and marked as needing the user's own search before it justifies a copy decision.
+- Do not report how many times a phrase appeared as counted data unless every cited occurrence is individually named and independently checkable. Otherwise, list the sources rather than a total.
 - Do not use a named customer's words as an attributed testimonial without confirming permission. Anonymous language mining and published testimonials are different things.
 - Do not publish or push the rewrite anywhere. This produces copy for a person to review.
 - Do not change a factual, legal or compliance claim to make it sound more like customer language.

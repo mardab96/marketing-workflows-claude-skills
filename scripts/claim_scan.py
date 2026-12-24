@@ -10,7 +10,11 @@ not and cannot find:
     fastest option on the market"),
   * a number that is correct in the draft and wrong about the world,
   * a quote that has drifted from its source, since the source is not here,
-  * an implied comparison ("far cheaper") with nothing to compare against.
+  * an implied comparison ("far cheaper") with nothing to compare against,
+  * anything inside YAML front matter or a fenced code block. Those are skipped
+    on purpose, because a build setting or a code sample is not copy, and the
+    report lists the line ranges it did not read. A claim in a front matter
+    field such as `description:` is therefore not scanned.
 
 So a clean run means "nothing number-shaped is unaccounted for", never "this
 draft is true". The list is a floor for the verification pass, not the pass.
@@ -19,6 +23,9 @@ Usage:
     python3 claim_scan.py draft.md
     python3 claim_scan.py draft.md --json
     python3 claim_scan.py --selftest
+
+Exit code 2 means the draft could not be read: missing, a directory, or not
+UTF-8 text (re-save it as UTF-8; guessing an encoding could misread a number).
 """
 
 from __future__ import annotations
@@ -29,21 +36,29 @@ import re
 import sys
 from pathlib import Path
 
-# Digit-form claims: money, percentages, multipliers, magnitudes, bare figures.
-# Ranges are matched whole so "1,000-2,000" does not shatter into "1" and "000".
+# Digit-form claims: money, percentages, multipliers, magnitudes, ratios, bare
+# figures. Ranges and ratios are matched whole so "1,000-2,000" does not shatter
+# into "1" and "000" and "4.8/5" does not collapse to "4". A figure may use
+# spaced thousands ("1 200 000", with a plain or no-break space).
+_N = r"(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)*|\d+(?:[.,]\d+)*)"
+_SCALE = r"(?:[kKmMbB]\b|million|billion|thousand)"
 NUMBER = re.compile(
-    r"""(?<![\w/.-])
+    rf"""(?<![\w/.-])
     (?:
-        [$£€]\s?\d[\d,.]*\s?(?:[kKmMbB]\b|million|billion|thousand)?
-          (?:\s?[-–]\s?[$£€]?\s?\d[\d,.]*\s?(?:[kKmMbB]\b|million|billion|thousand)?)?
-      | \d[\d,.]*\s?%(?:\s?[-–]\s?\d[\d,.]*\s?%)?
-      | \d[\d,.]*\s?[xX](?![\w])
-      | \d[\d,.]*\s?(?:times|percent|percentage points)\b
-      | \d[\d,.]*\s?(?:[kKmMbB]\b|million|billion|thousand)
-      | \d[\d,.]*\s?[-–]\s?\d[\d,.]*
-      | \d[\d,.]*
+        \d{{4}}-\d{{2}}-\d{{2}}
+      | \d{{1,2}}[./]\d{{1,2}}[./]\d{{2,4}}
+      | [$£€]\s?{_N}\s?{_SCALE}?
+          (?:\s?[-–]\s?[$£€]?\s?{_N}\s?{_SCALE}?)?
+      | {_N}\s?%(?:\s?[-–]\s?{_N}\s?%)?
+      | {_N}\s?[-–]\s?{_N}\s?%
+      | {_N}\s?[xX](?![\w])
+      | {_N}\s?(?:times|percent|percentage points)\b
+      | {_N}\s?{_SCALE}
+      | {_N}\s?/\s?{_N}
+      | {_N}\s?[-–]\s?{_N}
+      | {_N}
     )
-    (?![\w/-])""",
+    (?![\w/-]|[.,]\d)""",
     re.X,
 )
 
@@ -89,7 +104,7 @@ HEDGES = (
 # "proven" fires inside "unproven", which is a sentence disclaiming the claim.
 HEDGE_RES = [(h, re.compile(rf"(?<!\w){re.escape(h)}(?!\w)", re.I)) for h in HEDGES]
 
-DATEISH = re.compile(r"^(19|20)\d{2}$|^\d{1,2}[./]\d{1,2}([./]\d{2,4})?$")
+DATEISH = re.compile(r"^(?:(?:19|20)\d{2}|\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})$")
 # A value carrying any of these is a claim, never a date, whatever its digits
 # look like. Without this guard "We grew 12.5%." was filed as a date and then
 # dropped from the actionable total entirely.
@@ -107,11 +122,54 @@ def strip_noise(line: str) -> str:
     return line
 
 
-def sentences(text: str) -> list[tuple[int, str]]:
+FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+
+
+def clean_url(url: str) -> str:
+    """A link ends where the sentence around it ends, so drop trailing
+    punctuation that belongs to the prose."""
+    return url.rstrip(".,;:!?")
+
+
+def unscanned_lines(lines: list[str]) -> tuple[set[int], list[dict], list[str]]:
+    """Find the lines that are not draft copy: YAML front matter and fenced code
+    blocks. Returns the 1-based line numbers to skip, what was skipped, and
+    warnings. A fence that is never closed is scanned as text instead of
+    swallowing the rest of the draft, and the warning says so."""
+    skipped: set[int] = set()
+    notes: list[dict] = []
+    warnings: list[str] = []
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() in ("---", "..."):
+                notes.append({"kind": "front matter", "first_line": 1, "last_line": i + 1})
+                skipped.update(range(1, i + 2))
+                start = i + 1
+                break
+    i = start
+    while i < len(lines):
+        opener = FENCE.match(lines[i])
+        if not opener:
+            i += 1
+            continue
+        fence = opener.group(1)
+        closer = re.compile(rf"^\s{{0,3}}{fence[0]}{{{len(fence)},}}\s*$")
+        end = next((j for j in range(i + 1, len(lines)) if closer.match(lines[j])), None)
+        if end is None:
+            warnings.append(f"the code fence opened at line {i + 1} is never closed, so its lines were scanned as text")
+            i += 1
+            continue
+        notes.append({"kind": "code fence", "first_line": i + 1, "last_line": end + 1})
+        skipped.update(range(i + 1, end + 2))
+        i = end + 1
+    return skipped, notes, warnings
+
+
+def sentences(lines: list[str], skipped: set[int]) -> list[tuple[int, str]]:
     out: list[tuple[int, str]] = []
-    for lineno, raw in enumerate(text.splitlines(), start=1):
-        stripped = raw.strip()
-        if not stripped:
+    for lineno, raw in enumerate(lines, start=1):
+        if lineno in skipped or not raw.strip():
             continue
         body = LIST_MARKER.sub("", raw).strip()
         body = strip_noise(body)
@@ -127,6 +185,8 @@ def sentences(text: str) -> list[tuple[int, str]]:
 def scan(text: str) -> dict:
     numbers, links, hedges = [], [], []
     seen: set[tuple[int, str]] = set()
+    lines = text.splitlines()
+    skipped, not_scanned, warnings = unscanned_lines(lines)
 
     def add_number(lineno: int, value: str, sentence: str, form: str) -> None:
         value = value.rstrip(".,;:")
@@ -146,27 +206,43 @@ def scan(text: str) -> dict:
             }
         )
 
-    for lineno, sentence in sentences(text):
+    for lineno, sentence in sentences(lines, skipped):
+        # A figure and its scale word are one claim: "3.5 million" must not
+        # also be reported as the bare word "million".
+        digit_spans: list[tuple[int, int]] = []
         for match in NUMBER.finditer(sentence):
+            digit_spans.append(match.span())
             add_number(lineno, match.group(0).strip(), sentence, "digits")
+
+        def overlaps_digits(match: re.Match) -> bool:
+            return any(match.start() < end and start < match.end() for start, end in digit_spans)
 
         for match in WORD_NUMBER.finditer(sentence):
             value = match.group(0).strip()
-            if WORD_NUMBER_KEEP.search(value):
+            if WORD_NUMBER_KEEP.search(value) and not overlaps_digits(match):
                 add_number(lineno, value, sentence, "words")
 
         for match in FRACTIONAL.finditer(sentence):
-            add_number(lineno, match.group(0).strip(), sentence, "words")
+            if not overlaps_digits(match):
+                add_number(lineno, match.group(0).strip(), sentence, "words")
 
         for phrase, pattern in HEDGE_RES:
             if pattern.search(sentence):
                 hedges.append({"line": lineno, "phrase": phrase, "sentence": sentence})
 
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    for lineno, line in enumerate(lines, start=1):
+        if lineno in skipped:
+            continue
         for match in LINK.finditer(line):
-            links.append({"line": lineno, "url": match.group(0)})
+            links.append({"line": lineno, "url": clean_url(match.group(0))})
 
-    return {"numbers": numbers, "links": links, "hedges": hedges}
+    return {
+        "numbers": numbers,
+        "links": links,
+        "hedges": hedges,
+        "not_scanned": not_scanned,
+        "warnings": warnings,
+    }
 
 
 def report(result: dict) -> str:
@@ -181,9 +257,9 @@ def report(result: dict) -> str:
 
     if dates:
         lines.append("")
-        lines.append(f"Looks like a year or a date, check anyway: {len(dates)}")
+        lines.append(f"Looks like a year or a date, check anyway (counted in the total): {len(dates)}")
         for item in dates:
-            lines.append(f"  line {item['line']}: {item['value']}")
+            lines.append(f"  line {item['line']}: {item['value']}  |  {item['sentence']}")
 
     lines.append("")
     lines.append(f"Links to verify: {len(result['links'])}")
@@ -195,8 +271,18 @@ def report(result: dict) -> str:
     for item in result["hedges"]:
         lines.append(f"  line {item['line']}: \"{item['phrase']}\"  |  {item['sentence']}")
 
+    if result["not_scanned"] or result["warnings"]:
+        lines.append("")
+        lines.append("Not scanned, on purpose:" if result["not_scanned"] else "Warnings:")
+        for item in result["not_scanned"]:
+            lines.append(f"  lines {item['first_line']}-{item['last_line']}: {item['kind']}")
+        if result["not_scanned"] and result["warnings"]:
+            lines.append("Warnings:")
+        for warning in result["warnings"]:
+            lines.append(f"  {warning}")
+
     lines.append("")
-    total = len(claims) + len(result["links"]) + len(result["hedges"])
+    total = len(claims) + len(dates) + len(result["links"]) + len(result["hedges"])
     lines.append(f"{total} items need a source, a gap marker or a cut before this ships.")
     lines.append("A clean run means nothing number-shaped is unaccounted for. It does not")
     lines.append("mean the draft is true: see the note at the top of this script.")
@@ -293,11 +379,87 @@ def selftest() -> int:
     checks += 1
 
     # 6. Nothing in, nothing out.
-    assert scan("Nothing to see here.\n") == {"numbers": [], "links": [], "hedges": []}
+    empty = scan("Nothing to see here.\n")
+    assert not empty["numbers"] and not empty["links"] and not empty["hedges"], empty
+    assert not empty["not_scanned"] and not empty["warnings"], empty
     checks += 1
 
     # 7. A number glued to a word is part of a name.
     assert scan("The GPT4 model.")["numbers"] == []
+    checks += 1
+
+    # 8. Decimals, ratios and spaced thousands stay whole, and a decimal is a
+    #    claim, not a date.
+    r = scan("Rated 4.8/5 by 3.5 million users.\nThe score was 0.5.\n")
+    values = [n["value"] for n in r["numbers"]]
+    assert values == ["4.8/5", "3.5 million", "0.5"], values
+    assert not any(n["likely_date"] for n in r["numbers"]), r["numbers"]
+    assert not any(n["form"] == "words" for n in r["numbers"]), r["numbers"]
+    r = scan("1 200 teams joined, $1 200 000 raised, 3\u00a0000 views, 10-20% fewer.\n")
+    values = [n["value"] for n in r["numbers"]]
+    assert values == ["1 200", "$1 200 000", "3\u00a0000", "10-20%"], values
+    checks += 1
+
+    # 9. A year-looking count is still in the total, so the summary cannot say 0
+    #    while "1999 customers" is unsourced. An ISO date is matched whole.
+    r = scan("We serve 1999 customers.\n")
+    assert r["numbers"][0]["likely_date"] and "1 items need" in report(r), report(r)
+    r = scan("Launched 2026-10-12.\n")
+    assert [(n["value"], n["likely_date"]) for n in r["numbers"]] == [("2026-10-12", True)], r["numbers"]
+    checks += 1
+
+    # 10. A link ends where the sentence ends.
+    r = scan("See https://example.com/report.\nAlso (https://example.org/x), then https://example.net/y!\n")
+    assert [x["url"] for x in r["links"]] == [
+        "https://example.com/report",
+        "https://example.org/x",
+        "https://example.net/y",
+    ], r["links"]
+    checks += 1
+
+    # 11. Front matter and code fences are not copy, and the report says so.
+    fenced = "---\ntitle: T\ndate: 2026-10-12\n---\nRated 40% by users.\n```\nretry = 3\nhttps://example.com/in-code\n```\n~~~\nx = 5\n~~~\n"
+    r = scan(fenced)
+    assert [n["value"] for n in r["numbers"]] == ["40%"] and r["links"] == [], r
+    assert [(n["kind"], n["first_line"], n["last_line"]) for n in r["not_scanned"]] == [
+        ("front matter", 1, 4),
+        ("code fence", 6, 9),
+        ("code fence", 10, 12),
+    ], r["not_scanned"]
+    assert "lines 1-4: front matter" in report(r), report(r)
+    # A rule at the top of a draft is not front matter, and an unclosed fence
+    # must not swallow the rest of the draft.
+    r = scan("---\nWe cut cost 40%.\n")
+    assert [n["value"] for n in r["numbers"]] == ["40%"] and not r["not_scanned"], r
+    r = scan("Intro.\n```\nretry = 3\nWe cut cost 40%.\n")
+    assert [n["value"] for n in r["numbers"]] == ["3", "40%"], r["numbers"]
+    assert r["warnings"] and "line 2" in r["warnings"][0], r["warnings"]
+    checks += 1
+
+    # 12. An unreadable draft exits 2 with a message, not a traceback.
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        latin = tmp_path / "latin1.md"
+        latin.write_bytes("Koszt spadl o 40% \u00e9\n".encode("latin-1"))
+        bom = tmp_path / "bom.md"
+        bom.write_bytes("\ufeffCost fell 40%.\n".encode("utf-8"))
+        for target, want, needle in (
+            (tmp_path, 2, "directory"),
+            (latin, 2, "UTF-8"),
+            (tmp_path / "missing.md", 2, "no such file"),
+            (bom, 0, ""),
+        ):
+            run = subprocess.run(
+                [sys.executable, str(Path(__file__).resolve()), str(target)],
+                capture_output=True,
+                text=True,
+            )
+            assert run.returncode == want and needle in (run.stderr or run.stdout), (target, run)
+            assert "Traceback" not in run.stderr, run.stderr
+        assert "40%" in run.stdout and "\ufeff" not in run.stdout, run.stdout
     checks += 1
 
     print(f"selftest OK: {checks} checks passed")
@@ -318,11 +480,27 @@ def main() -> int:
         parser.error("give me a draft to scan, or --selftest")
 
     path = Path(args.draft)
+    if path.is_dir():
+        print(f"{path} is a directory, give me one draft file", file=sys.stderr)
+        return 2
     if not path.exists():
         print(f"no such file: {path}", file=sys.stderr)
         return 2
 
-    result = scan(path.read_text(encoding="utf-8"))
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        print(
+            f"{path} is not UTF-8 text. Re-save it as UTF-8 and run again; "
+            "guessing the encoding could misread a number.",
+            file=sys.stderr,
+        )
+        return 2
+    except OSError as err:
+        print(f"cannot read {path}: {err.strerror}", file=sys.stderr)
+        return 2
+
+    result = scan(text)
     print(json.dumps(result, indent=2) if args.json else report(result))
     return 0
 

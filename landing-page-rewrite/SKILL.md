@@ -15,7 +15,7 @@ This produces a rewrite with the reasoning attached, so the approval conversatio
 
 ## Required input
 
-- The page. A URL, or the full copy pasted section by section including button labels.
+- The full page copy, pasted section by section including button labels. A URL may be supplied as context, but is not sufficient on its own.
 - Who it is for, in one sentence, and what they were doing right before they arrived.
 - The one action the page exists to produce.
 

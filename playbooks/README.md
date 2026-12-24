@@ -57,7 +57,7 @@ project.
 
 `weekly-report-decisions` -> `experiment-decision-memo` for anything that ran
 
-The report ends in three decisions. Any decision that was actually a test gets
+The report ends in up to three decisions. Any decision that was actually a test gets
 a memo with kill or continue criteria written down while the context is fresh,
 because in three weeks nobody will remember what "it looked promising" meant.
 

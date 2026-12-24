@@ -1,6 +1,6 @@
 ---
 name: linkedin-asset-post
-description: Turns a finished asset into a LinkedIn post built to earn the comment, with a first line that stops the scroll, hook variants that make different bets, and the DM copy that actually delivers the thing. Use when a guide, template or teardown is ready and the post announcing it keeps coming out as a press release. One post for one asset that already exists: not a content calendar, not posting cadence or channel strategy, and not a cold outbound sequence to people who never asked for anything.
+description: Turns a finished asset into a LinkedIn post built to earn the comment, with a first line that stops the scroll, hook variants that make different bets, and the delivery copy that actually delivers the thing. Use when a guide, template or teardown is ready and the post announcing it keeps coming out as a press release. One post for one asset that already exists: not a content calendar, not posting cadence or channel strategy, and not a cold outbound sequence to people who never asked for anything.
 ---
 
 # LinkedIn Asset Post
@@ -44,9 +44,9 @@ Agreed before drafting. The post ships when all six hold.
 2. Write the first line five times before choosing. The first attempt is nearly always a summary of the post, which is the one thing the first line must not be.
 3. Cut the setup to the shortest version a stranger still follows. Most drafts spend four lines explaining a problem the audience has lived for years.
 4. State the asset value as what the reader will have finished, not what the asset contains. A list of chapters is not a reason to comment.
-5. Write the comment CTA as one instruction with a short trigger word, placed where a reader who skimmed will still hit it. Two asks compete and both lose.
+5. Write the CTA for the selected delivery mechanism: for the comment route, one instruction with a short trigger word; for the link route, one plain instruction to open the link. Place it where a reader who skimmed will still hit it. Two asks compete and both lose.
 6. Write three hook variants against different bets, for example the contrarian claim, the specific number from your own work, and the plain useful offer. Name the bet next to each, then name the reader reaction that would prove that bet wrong, and collapse any two hooks the same reaction would sink.
-7. Write the DM. It delivers the asset in the first message, sounds like a person, and does not open with a qualification question. Somebody who commented has done their part.
+7. Write the delivery copy for the chosen route. For the comment route, write the DM: it delivers the asset in the first message, sounds like a person, and does not open with a qualification question, because somebody who commented has done their part. For the link route, write the destination-page or link copy so the asset is delivered without a second round of messages.
 8. Read the post for claims. Anything about results, adoption or the asset's effect must be something you can stand behind in a public reply.
 9. Run the verification pass against the six criteria, cold, and record a pass or fail for each. Stop when all six pass or when what remains needs your own story, your own numbers or a decision you have not made. Name those instead of writing around them.
 
@@ -70,17 +70,13 @@ Ready to paste. Line breaks as they should appear on LinkedIn. First line standi
 
 Each with its bet named in a few words, the reader reaction that would prove that bet wrong, and a note on who it appeals to and what it risks. Three if three survive the test; any that collapsed into another said so.
 
-### Comment CTA
+### CTA and delivery
 
-The exact line and the trigger word, with a note on where it sits in the post.
+The exact CTA line and where it sits in the post. For the comment route, include the trigger word and the DM sent to each commenter, delivering the asset in one message. For the link route, include the destination-page or link copy.
 
-### DM delivery copy
+### Follow-up reply, if applicable
 
-The message sent to each commenter, delivering the asset in one message.
-
-### Follow up reply
-
-One short message for anyone who replies to the DM, written to continue a conversation rather than to sell.
+One short message for anyone who replies to the DM, written to continue a conversation rather than to sell. Omit it when the link route has no DM.
 
 ### Claim check
 
@@ -115,5 +111,5 @@ Three hooks: the contrarian one about traffic being the wrong signal, one built 
 - Do not write the post as though the asset does more than it does. The people who comment will open it.
 - Do not put anything in the delivery message except the asset and how to use it. No qualification question, no calendar link, no pitch attached to the end, no second ask. Somebody typed one word to receive a file, and anything beyond the file is a sales contact they did not request.
 - Do not harvest anything from the people who comment. No scraping their profiles, no building a list of them, no exporting names into a CRM, no adding them to an email sequence. A comment is consent to receive the asset and nothing else, and treating it as a lead capture is the fastest way to make the next post's trigger word go unused.
-- Do not automate the replies or the messages, and do not recommend a tool that does. Auto-DM and auto-comment tools breach LinkedIn's terms, the restriction lands on the user's own account, and a message that arrives in four seconds reads as a bot to exactly the audience worth reaching. If the expected volume is too high to answer by hand, say so before the post goes out and switch to a link.
-- Do not present the comment trigger as a free win. State plainly that some platforms demote posts that push readers into the comments rather than letting them leave, that a portion of readers find the mechanic tiresome and will hold it against the author, and that a plain link costs reach and annoys nobody. The trade is the user's to make, and it has to be visible before they make it.
+- Do not automate replies or messages without first checking LinkedIn's current official terms and guidance. If expected response volume cannot be handled manually, use a link route or state the operational constraint.
+- Before using comment-gating tactics, check current official platform distribution guidance and state the trade-off; do not assert that a platform will demote or favor a route without that check. Say that some readers find the mechanic tiresome and that a plain link is the lower-friction route. The trade is the user's to make, and it has to be visible before they make it.

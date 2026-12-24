@@ -86,6 +86,8 @@ The three review criteria, each marked pass or fail, with any failure left visib
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 An agency owes a client a monthly readout. The export covers four campaigns over thirty days: total spend a little over eight thousand, 62 conversions, cost per conversion up about a third against the previous month.
 
 The decision the client faces is whether to keep funding the campaign that produced 9 of those 62 conversions. That single question is what the document is for, and it goes in the headline.

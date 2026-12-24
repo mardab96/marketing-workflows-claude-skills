@@ -15,7 +15,7 @@ This works on the copy and the structure of one article, and stops there. It doe
 
 ## Required input
 
-- The article. Paste the full text, or give the URL and paste what you can.
+- The full article text, pasted. A URL may be supplied as context, but is not sufficient for a full rewrite. Partial pasted text can receive only a partial review and rewrite of the supplied sections.
 - The query or topic it is meant to win, as a person would type it.
 - Its current CTA and where that CTA sends people.
 

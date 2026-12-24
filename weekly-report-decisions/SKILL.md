@@ -1,6 +1,6 @@
 ---
 name: weekly-report-decisions
-description: Rewrites a weekly marketing report that currently ends in numbers so that it ends in exactly three decisions, each one a cut, a fix or a test, with the evidence behind it and a named owner. Use when the weekly report gets read and nothing changes, when the status meeting recites metrics for twenty minutes, or when nobody can say what last week's report caused anyone to do. It rewrites a recurring report that already exists, where paid-ads-readout writes a fresh campaign document from raw numbers and experiment-decision-memo closes out a single test: it does not pull the numbers, verify the tracking behind them, audit wasted spend or budget pacing, or check where the leads in the table came from.
+description: Rewrites a weekly marketing report that currently ends in numbers so that it ends in up to three decisions, each one a cut, a fix or a test, with the evidence behind it and a named owner. Use when the weekly report gets read and nothing changes, when the status meeting recites metrics for twenty minutes, or when nobody can say what last week's report caused anyone to do. It rewrites a recurring report that already exists, where paid-ads-readout writes a fresh campaign document from raw numbers and experiment-decision-memo closes out a single test: it does not pull the numbers, verify the tracking behind them, audit wasted spend or budget pacing, or check where the leads in the table came from.
 ---
 
 # Weekly Report Decisions
@@ -42,15 +42,15 @@ Write these down before rewriting anything. The report is done when all six hold
 2. Separate the numbers into three groups: moved for a reason you can name, moved for a reason you cannot name, and did not move. The middle group is where most of the week's real information sits, and it is usually the part the current report summarises in one line.
 3. Look for the recurring item. Anything that has appeared in the same shape for three weeks is not a status update, it is an unmade decision, and it should be one of the three.
 4. Generate candidate decisions, more than three, each in the form of a cut, a fix or a test. A cut stops something. A fix repairs something broken. A test tries something to resolve a question the numbers raised.
-5. Cut the candidates down to three. Prefer the decision that removes work over the decision that adds it, prefer the one attached to the number the business is actually trying to move, and drop anything that cannot be started this week.
+5. Cut the candidates down to at most three. Fewer is allowed when the week honestly supports fewer; state that and do not pad. Prefer the decision that removes work over the decision that adds it, prefer the one attached to the number the business is actually trying to move, and drop anything that cannot be started this week.
 6. Attach the evidence to each surviving decision, quoting the specific figure or line from the report. A decision whose evidence is a general impression should be replaced by one whose evidence is in the data.
 7. Assign one owner per decision. Not a team, a person. If the right owner cannot act on it without approval, the decision changes into the smaller one they can act on, or it becomes an escalation with a named person to ask.
 8. Rewrite the body of the report so it is short and so every remaining section supports one of the three decisions. Anything that supports none of them moves to an appendix or leaves.
-9. Run the verification pass against the six criteria above. Confirm there are exactly three, each with evidence and an owner, and name what still fails. Stop when the criteria pass or when a decision requires an authority call only the report's audience can make, in which case that becomes the escalation.
+9. Run the verification pass against the six criteria above. Confirm there are up to three decisions, any shortfall is stated and not padded, and each decision has evidence and an owner; name what still fails. Stop when the criteria pass or when a decision requires an authority call only the report's audience can make, in which case that becomes the escalation.
 
 ## Decision rules
 
-- Exactly three. Not two, not five. Three is a constraint that forces prioritisation, and prioritisation is what the report is for.
+- Up to three. Fewer are allowed only when stated and not padded. Prioritisation is what the report is for.
 - A decision is a cut, a fix or a test. "Monitor", "keep an eye on" and "continue as planned" are not decisions and do not count towards the three.
 - Every decision has one named person. Shared ownership means nobody starts it.
 - Prefer the cut. Small teams are usually running more work than they can support, and stopping something is the fastest way to make the other two decisions possible.
@@ -69,7 +69,7 @@ Each of the six criteria with a pass or fail against the report as it currently 
 
 Short. Numbers grouped into explained, unexplained and flat. The unexplained group gets the most space.
 
-### The three decisions
+### Decisions (up to three)
 
 | Decision | Cut, fix or test | Evidence | Owner | By when |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Anything that needs an authority the team does not have, with the specific perso
 
 ### Verification pass
 
-Whether there are exactly three, each with evidence and an owner, and what still fails.
+Whether there are up to three decisions, any shortfall stated and not padded, each with evidence and an owner, and what still fails.
 
 ## Practical example
 
@@ -106,7 +106,7 @@ The fix addresses the demo request decline, and it starts smaller than the probl
 
 The test takes the unpromoted blog post that is drawing entry traffic and adds a relevant next step to it, then measures for two weeks. The evidence is the entry page figure. The owner is the person who writes the blog.
 
-Two candidates get recorded as not decided: a newsletter redesign, dropped because it adds work in a week that already has three decisions, and a webinar idea, dropped because it cannot be started this week.
+Three candidates get recorded as not decided: a newsletter redesign, dropped because it adds work in a week that already has three decisions; a webinar idea, dropped because it cannot be started this week; and a pricing page rewrite, dropped because the demo request decline has no known cause yet, so it would be a guess.
 
 One escalation goes in. Reallocating the cut campaign's budget needs sign-off, so the report names the person to ask and the exact question rather than assuming the answer.
 

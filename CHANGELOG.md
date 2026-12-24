@@ -2,6 +2,12 @@
 
 All notable changes to this pack.
 
+## [1.0.1] - 2026-10-12
+
+- `paid-ads-readout` example labelled as illustrative.
+- Semantic corrections (2026-10-12 review): `weekly-report-decisions` now allows up to three decisions (fewer when stated, never padded) in the skill, example heading and playbook; `recording-to-assets` handles untimed transcripts and permits only clearly indicated omissions in quotes; `linkedin-asset-post` makes delivery route-aware and conditions platform claims on LinkedIn's current guidance; `landing-page-rewrite` and `seo-article-refresh` require pasted full text (a URL alone is not enough); `newsletter-issue-rewrite` action placement rule uses the 120-word count; `customer-words-to-copy` no longer reports unverifiable occurrence counts; `ad-angle-generator` example rank fixed.
+- `scripts/claim_scan.py` (2026-10-12 helper repair): `4.8/5` was listed as `4` and `0.5` as a date; a decimal is now a claim and a ratio stays whole. `3.5 million` was listed twice, once as the bare word "million". Spaced thousands (`1 200`, `$1 200 000`, no-break space too) were split into separate numbers. A year-looking count such as `1999 customers` was left out of the summary total; it is now counted, and ISO dates (`2026-10-12`) are matched whole. A link no longer keeps the sentence punctuation after it. YAML front matter and fenced code blocks are skipped and listed under "Not scanned, on purpose" (a claim inside a front matter field such as `description:` is therefore not scanned; a fence that is never closed is scanned as text, with a warning). A directory or a file that is not UTF-8 now exits 2 with a message instead of a traceback; a BOM is accepted.
+
 ## [1.0.0] - 2026-07-29
 
 ### Added

@@ -43,7 +43,7 @@ Set this bar before you cut anything. An asset qualifies only when all five hold
 4. List every asset format a reasonable person would suggest for this recording, including the ones you are about to reject. Then mark each viable, thin or hollow against the criteria above, with a one-line reason. Hollow means the format would need material the recording does not contain.
 5. Check the survivors against each other. If two assets rest on the same passage, they are one asset in two costumes; merge them or drop the weaker.
 6. Produce the viable assets in full. Not outlines, not briefs. The reason recordings stay unused is that the outline stage is where the work stops.
-7. Handle the quotes properly. Anything presented as someone's words is verbatim from the transcript, cleaned only of filler, with the timestamp noted so it can be checked. Paraphrase is labelled as paraphrase.
+7. Handle the quotes properly. Anything presented as someone's words is verbatim from the transcript. Clearly indicated omissions are allowed only when they do not alter wording or meaning. Note the timestamp when the transcript has one so the quote can be checked; if the transcript is untimed, cite the exact quoted string and say the transcript was untimed. Paraphrase is labelled as paraphrase.
 8. Run the verification pass as a separate read. Take each produced asset and ask whether it still meets the criteria above now that it is written, rather than when it was a promising idea. Stop when every remaining asset passes, or when what is missing is material only a human can supply, in which case say what is missing and leave the asset unwritten rather than padding it.
 
 ## Decision rules
@@ -60,7 +60,7 @@ Set this bar before you cut anything. An asset qualifies only when all five hold
 
 ### What is in this recording
 
-Substance passages found, with timestamps and a line each on what makes them usable.
+Substance passages found, with timestamps when the transcript has them (otherwise the exact quoted string and a note that the transcript was untimed), and a line each on what makes them usable.
 
 ### The asset call
 
@@ -75,7 +75,7 @@ Each viable asset, written in full and ready to be edited by a person, not outli
 
 ### Quotes used
 
-Each quote verbatim with its timestamp, so it can be checked against the recording in seconds.
+Each quote verbatim with its timestamp when supplied; otherwise the exact quoted string and an untimed-transcript note, so it can be checked against the recording in seconds.
 
 ### What this recording cannot support
 
@@ -99,7 +99,7 @@ The setup time contradiction does not become an asset at all. It becomes a note 
 
 ## Guardrails
 
-- Do not invent quotes, and do not tidy a quote into something the speaker did not say. Cleaning filler words is allowed, changing meaning is not.
+- Do not invent quotes or alter a quote's wording. Clearly indicated omissions are allowed only when they do not alter wording or meaning.
 - Do not treat a number said aloud in conversation as verified. Flag it for checking before it appears in anything.
 - Do not produce an asset for a format just because the format is on the list. An empty asset costs more than a missing one.
 - Do not publish, schedule or post anything.

@@ -95,7 +95,7 @@ impressions stay in the report as an appendix table with the figures exactly as
 supplied. None of them changes a decision this week, and their position at the
 top of the report was making a thin week look busy.
 
-### The three decisions
+### Decisions (up to three)
 
 | Decision | Cut, fix or test | Evidence | Owner | By when |
 |---|---|---|---|---|

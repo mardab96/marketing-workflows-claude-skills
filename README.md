@@ -113,7 +113,8 @@ the draft.
 - `*-*/SKILL.md`: the fifteen skills
 - `examples/`: worked samples, input and result, on invented companies
 - `scripts/`: the validator and the example checker, plus `claim_scan.py`, a companion you run on a
-  draft yourself to list every number, link and hedge in it. The skills cannot
+  draft yourself to list every number, link and hedge in it. It skips front matter
+  and fenced code and says which lines. The skills cannot
   call it, because each skill folder travels alone. That is a deliberate trade:
   portability over a shared toolchain.
 - `references/`: the output standard and the design principles behind the pack

@@ -49,7 +49,7 @@ Set these before rewriting. The issue is finished when all four hold.
 
 - One action per issue. Two actions is not twice the chance, it is a reader deciding between them and choosing neither.
 - If open rate is healthy and click rate is not, do not touch the subject line at all in the first pass. Fixing the body is the whole job and subject line edits will muddy whether it worked.
-- The action goes above the point where a phone screen cuts off, which in practice means within the first short paragraph. Under the fold is a good place for a reason to click and a bad place for the click.
+- The action appears within the first 120 words and before the first section break. Put the reason to click after or around the action, not in place of it.
 - Treat the P.S. as a strong slot, on the working assumption from practice that some readers scroll to it. That assumption is not measured here and should not be stated to the reader as a fact. Spending the slot on "have a great week" wastes it either way, which is the part that does not depend on the assumption being true.
 - A newsletter that never asks for anything trains a list not to act, and then the launch email underperforms and nobody connects the two. Occasional issues with no ask are fine as a deliberate choice, not as a habit.
 - Cut length only where it is not doing work. Long issues are not the problem; unfocused ones are, and there are plenty of long newsletters with excellent click rates.

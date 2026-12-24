@@ -102,7 +102,7 @@ Ten angles are generated across the spread. The status quo cost angle, an enemy 
 
 Two angles collapse. The failure moment angle and the status quo cost angle turn out to be proven wrong by the same customer response, so they become one. The list ships with nine, not with a tenth written to restore the count.
 
-Ranking puts the disqualifier second, which surprises the marketer, because a loss there would tell them something they have never tested about who is actually buying. The enemy angle ranks tenth for a stated reason: it would require naming a common industry practice in a way that invites a public argument, and the proof column shows nothing to back it.
+Ranking puts the disqualifier second, which surprises the marketer, because a loss there would tell them something they have never tested about who is actually buying. The enemy angle ranks last for a stated reason: it would require naming a common industry practice in a way that invites a public argument, and the proof column shows nothing to back it.
 
 ## Guardrails
 
